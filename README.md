@@ -1,323 +1,198 @@
-<div align="center">
-
-<!-- Quick Interactive Navigation Bar -->
 <p align="center">
-  <a href="#-overview"><b>[ 🏠 Overview ]</b></a> &nbsp;•&nbsp;
-  <a href="#-features"><b>[ ⚡ Features ]</b></a> &nbsp;•&nbsp;
-  <a href="#-shortcuts"><b>[ 🕹️ Controls ]</b></a> &nbsp;•&nbsp;
-  <a href="#-projects"><b>[ 🚀 Projects ]</b></a> &nbsp;•&nbsp;
-  <a href="#-architecture"><b>[ 🛠️ Architecture ]</b></a> &nbsp;•&nbsp;
-  <a href="#-testing"><b>[ 🧪 Testing ]</b></a>
+  <img src="assets/readme/hero-stickers.png" alt="Hero PortoRawman dengan stiker interaktif di atas tipografi nama raksasa" width="100%" />
 </p>
 
-<br/>
-
-# ⚡ MUHAMMAD NUR RAHMAN · PORTO 3.0
-
-> **Mahasiswa S1 Ilmu Komputer ULM & Full-stack Developer**  
-> Eksperimen web interaktif performa tinggi dengan *Custom 2D Physics Engine*, *3D Polar Pendulum Dynamics*, *Autonomous Mascot System*, dan *Zero Framework Overhead*.
+<h1 align="center">PortoRawman</h1>
 
 <p align="center">
-  <a href="https://rahmannch.github.io/porto3.0/"><img src="https://img.shields.io/badge/Live-Demo%20Website-00FFFF?style=for-the-badge&logo=vercel&logoColor=black" alt="Live Demo" /></a>
-  &nbsp;
-  <a href="scripts/smoke.spec.js"><img src="https://img.shields.io/badge/E2E%20Tests-70%2F70%20Passing-38EF7D?style=for-the-badge&logo=playwright&logoColor=white" alt="Playwright Tests" /></a>
-  &nbsp;
-  <a href="#aksesibilitas"><img src="https://img.shields.io/badge/A11y-WCAG%202.2%20AA-7928CA?style=for-the-badge&logo=w3c&logoColor=white" alt="WCAG A11y" /></a>
-  &nbsp;
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-gray?style=for-the-badge" alt="MIT License" /></a>
+  <strong>Portfolio interaktif Muhammad Nur Rahman, mahasiswa S1 Ilmu Komputer ULM.</strong><br>
+  <em>Stiker fisika di atas huruf nama, kartu ID 3D berayun, maskot otonom, terminal CLI, dan studi kasus proyek dalam satu halaman statis tanpa framework.</em>
 </p>
 
-</div>
+<p align="center">
+  <a href="https://porto-rawman.vercel.app/"><strong>Buka Live Demo</strong></a> •
+  <a href="#fitur-utama">Fitur</a> •
+  <a href="#cara-memakai">Cara Memakai</a> •
+  <a href="#menjalankan-lokal">Menjalankan Lokal</a> •
+  <a href="#status-dan-batasan">Status dan Batasan</a>
+</p>
 
-<br/>
+## Tentang
 
-<span id="-shortcuts"></span>
-## 🕹️ Jalan Pintas Kontrol Cepat (Keyboard & Gestures)
+PortoRawman adalah portfolio utama Rahman CH, dibangun sebagai situs statis HTML, CSS, dan JavaScript vanilla. Interaksinya bukan dekorasi tempelan: stiker hero memakai solver fisika 2D kustom dengan kontur huruf sebagai medan, kartu ID memakai dinamika pendulum polar yang diproyeksikan ke transformasi 3D CSS, dan maskot berkeliaran dengan perilaku otonom serta pelacakan tatapan.
 
-| Aksi | Masukan / Shortcut | Hasil Interaksi Sistem |
-| :--- | :--- | :--- |
-| **Buka Terminal CLI** | Tekan <kbd>`</kbd> (Backtick) | Mengangkat laci terminal pengembang *RahmanOS v1.0* |
-| **Reset Posisi Stiker** | Tekan <kbd>Home</kbd> | Membekukan fisika & meratakan stiker ke alas nama "MUHAMMAD" |
-| **Ayunan Kartu ID 3D** | Tekan <kbd>←</kbd> / <kbd>→</kbd> | Mengayunkan tali kartu dengan momentum aerodinamika 3D |
-| **Tarik Kartu ID** | Tekan <kbd>↑</kbd> / <kbd>↓</kbd> | Menarik & meregangkan tali webbing elastis |
-| **Navigasi Galeri** | Tekan <kbd>←</kbd> / <kbd>→</kbd> di galeri | Membalik tumpukan kartu dokumentasi kegiatan |
-| **Lempar Stiker** | Tarik & Lepas (*Mouse Drag & Toss*) | Melempar stiker dengan kecepatan vektor lemparan (*toss velocity*) |
+Demo publik berjalan di [porto-rawman.vercel.app](https://porto-rawman.vercel.app/).
 
----
+## Visualisasi
 
-<span id="-features"></span>
-## 🌟 Sorotan Fitur Interaktif & Galeri Visual
+![Kartu ID 3D berayun pada tali lanyard](assets/readme/id-card-swing.png)
 
-<details open>
-<summary><h3>1. 📦 Letter-Terrain Gravity Physics (Stiker Hero)</h3></summary>
-<br/>
+Kartu identitas gantung dengan ayunan pendulum dan pin hiu enamel.
 
-Mesin simulasi fisika benda tegar 2D (*Rigid-Body Solver*) kustom tanpa library eksternal. Menggunakan batas atas teks raksasa **"MUHAMMAD"** sebagai medan kontur fisik (*topographical terrain*) dengan puncak dan lembah huruf.
+![Maskot PortoRawman pada mode gelap](assets/readme/mascot-dark.png)
 
-<div align="center">
-  <img src="assets/readme/hero-stickers.png" width="100%" alt="Letter-Terrain Gravity Physics Settled on MUHAMMAD" style="border-radius: 8px; border: 1px solid #2A323B;" />
-</div>
+Maskot otonom yang beradaptasi dengan tema terang dan gelap.
 
-* **Karakter Pantulan Balok:** Restitusi padat ($e = 0.24$), bukan bola karet liar.
-* **Tumbukan Antar-Objek:** Deteksi tabrakan elips AABB dengan transfer momentum elastis murni ($e = 0.30$) sehingga stiker berhamburan alami.
-* **Lempar Bebas (Inertia Toss):** Melacak vektor pergeseran $\Delta x / \Delta t$ kursor saat ditarik. Melepaskan kursor akan melempar stiker mengikuti momentum lemparan.
-* **Auto-Sleep Engine:** Begitu semua kecepatan $|v| < 0.6\text{ px/s}$, loop animasi berhenti (*0% CPU usage*).
-* **Responsive Guard:** Menyetel ulang posisi ke nol otomatis saat jendela browser mengecil ke mode mobile ($\le 720\text{px}$).
+![Terminal CLI RahmanOS](assets/readme/cli-drawer.png)
 
-```bash
-# Model Kontur Medan Huruf:
-# M     U     H     A     M     M     A     D
-# /\/\  |__|  |__|   /\   /\/\  /\/\   /\   |--\  (Puncak & Lembah Huruf)
+Laci terminal pengembang, dibuka dengan tombol backtick atau tombol di footer.
+
+![Hero PortoRawman mode gelap dengan tipografi nama dan stiker](docs/readme/01-hero-dark.svg)
+
+Hero mode gelap sebagai kesan pertama.
+
+![Kartu proyek Zadify dan CodeChrome pada PortoRawman](docs/readme/02-projects.svg)
+
+Proyek unggulan Zadify dan CodeChrome, dengan tautan demo dan repo pada kartu Zadify.
+
+![Dialog studi kasus Zadify](docs/readme/03-case-study-zadify.svg)
+
+Studi kasus membuka ringkasan arsitektur proyek.
+
+![Bagian kemampuan PortoRawman](docs/readme/04-skills.svg)
+
+Kemampuan ditampilkan sebagai bagian portfolio.
+
+![Galeri tumpukan kartu dokumentasi kegiatan](docs/readme/05-journey.svg)
+
+Dokumentasi kegiatan berbentuk tumpukan kartu di bagian perjalanan.
+
+![Terminal RahmanOS menampilkan perintah help](docs/readme/06-terminal-help.svg)
+
+Terminal CLI dengan perintah help.
+
+## Fitur Utama
+
+### 1. Stiker Fisika di Atas Huruf
+
+- Solver rigid-body 2D kustom tanpa library fisika eksternal.
+- Batas atas teks nama raksasa menjadi kontur medan dengan puncak dan lembah huruf.
+- Stiker bisa ditarik dan dilempar mengikuti momentum kursor, lalu berhenti sendiri saat kecepatannya cukup kecil.
+- Tombol Home meratakan stiker kembali ke alas nama.
+
+### 2. Kartu ID 3D Berayun
+
+- Simulasi pendulum polar teredam dua derajat kebebasan untuk tali elastis.
+- Sudut ayunan diproyeksikan ke rotasi 3D CSS.
+- Tombol panah mengayunkan dan menarik kartu dari keyboard.
+- Lanyard disembunyikan pada layar sempit agar tidak menutupi teks.
+
+### 3. Maskot Otonom
+
+- Maskot berjalan di lantai platform, menatap kursor, dan menampilkan dialog serta reaksi.
+- Warna tubuh beradaptasi dengan tema terang dan gelap.
+- Klik maskot untuk menyapa, atau ketik perintah `pet` di terminal.
+
+### 4. Terminal CLI RahmanOS
+
+- Dibuka dengan tombol backtick, ditutup dengan Escape.
+- Perintah yang tersedia antara lain `help`, `whoami`, `projects`, `skills`, `theme`, `contact`, `print`, `pet`, `clear`, dan `exit`.
+- Riwayat perintah ditelusuri dengan tombol panah atas dan bawah.
+
+### 5. Proyek, Studi Kasus, dan Galeri Kegiatan
+
+- Kartu proyek unggulan, termasuk Zadify, CodeChrome, Game-Farm-2.0, dan VirtualPet TeKom, masing masing dengan tautan demo atau repo.
+- Dialog studi kasus membuka ringkasan arsitektur proyek yang dipilih.
+- Galeri dokumentasi kegiatan berbentuk tumpukan kartu yang digeser dengan drag atau tombol panah.
+
+### 6. Tema Terang dan Gelap
+
+- Toggle tema mengganti palet off-white teal navy ke navy cyan.
+- Perintah terminal `theme light`, `theme dark`, dan `theme toggle` melakukan hal yang sama dari keyboard.
+
+## Cara Memakai
+
+1. Buka [porto-rawman.vercel.app](https://porto-rawman.vercel.app/).
+2. Tarik dan lempar stiker di hero, atau tekan Home untuk meratakannya.
+3. Ayunkan kartu ID dengan drag atau tombol panah.
+4. Gulir ke bagian proyek, lalu klik kartu untuk membuka studi kasusnya.
+5. Tekan backtick untuk membuka terminal dan ketik `help`.
+6. Ganti tema terang atau gelap dari toggle navigasi.
+
+## Teknologi
+
+| Bagian | Teknologi | Kegunaan |
+|---|---|---|
+| Markup | HTML semantik | Struktur halaman dan dialog |
+| Styling | CSS kustom | Design token, lanyard 3D, maskot, galeri, lembar cetak |
+| Logika | JavaScript vanilla | Fisika stiker, pendulum, maskot, CLI, interaksi |
+| Snapshot | SnapDOM | Dependensi tangkapan DOM pada package.json |
+| Pengujian | Playwright | Uji end-to-end pada scripts/smoke.spec.js |
+| Deployment | Vercel | Hosting demo publik |
+
+Tidak ada framework front-end dan tidak ada build step untuk halaman utamanya.
+
+## Arsitektur
+
+```text
+index.html
+  -> css/ untuk token desain, komponen interaktif, scrollcraft, dan cetak
+  -> js/main.js untuk fisika stiker, pendulum kartu, maskot, dan CLI
+  -> js/scrollcraft.js untuk interaksi berbasis gulir
+  -> assets/ untuk pratinjau proyek, foto, logo, dan aset README
+  -> scripts/ untuk server lokal dan uji Playwright
 ```
-</details>
 
-<br/>
+## Struktur Direktori
 
-<details open>
-<summary><h3>2. 💳 3D Polar Pendulum Lanyard & Premium Shark Pin</h3></summary>
-<br/>
+Struktur berikut cocok dengan root dan folder yang diaudit pada 26 Desember 2026:
 
-Simulasi kartu identitas gantung dengan dinamika fisika polar teredam dua derajat kebebasan dan proyeksi rotasi 3D.
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>Ayunan Aerodinamis 3D</b><br/><br/>
-      <img src="assets/readme/id-card-swing.png" width="100%" alt="3D ID Card Swing" style="border-radius: 8px;" />
-    </td>
-    <td width="50%" align="center">
-      <b>Aksen Enamel Pin Hiu</b><br/><br/>
-      <img src="assets/readme/shark-pin.png" width="100%" alt="Shark Pin on Lanyard" style="border-radius: 8px;" />
-    </td>
-  </tr>
-</table>
-
-* **Fisika Tali Elastis:** Menyelesaikan persamaan gerak pendulum polar:
-  $$\ddot{r} = r\dot{\theta}^2 + g\cos\theta - k(r - r_0) - c_r\dot{r}$$
-  $$\ddot{\theta} = -\frac{g}{r}\sin\theta - c_t\dot{\theta} - 2\frac{\dot{r}}{r}\dot{\theta}$$
-* **Orientasi Aerodinamis 3D:** Sudut ayunan diproyeksikan langsung ke sumbu `--rot-y` dan `--rot-x` menggunakan CSS 3D Transforms (`transform-style: preserve-3d; perspective: 1200px`).
-* **Pin Hiu Logam Enamel:** Lencana hiu metalik premium terpasang di atas klip lanyard dengan kilau enamel dan bayangan tebal.
-* **Mobile Guard:** Tali lanyard otomatis disembunyikan pada layar sempit ($\le 720\text{px}$) agar tidak menutupi teks.
-</details>
-
-<br/>
-
-<details open>
-<summary><h3>3. 👾 Dual Organic Mascot Ecosystem</h3></summary>
-<br/>
-
-Dua karakter maskot cerdas yang berkeliaran di lantai platform dengan perilaku otonom, pelacakan tatapan mata, dan dialog responsif.
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>Mode Gelap (Tubuh Putih)</b><br/><br/>
-      <img src="assets/readme/mascot-dark.png" width="100%" alt="Mascot in Dark Mode" style="border-radius: 8px;" />
-    </td>
-    <td width="50%" align="center">
-      <b>Mode Terang (Tubuh Hitam)</b><br/><br/>
-      <img src="assets/readme/mascot-light.png" width="100%" alt="Mascot in Light Mode" style="border-radius: 8px;" />
-    </td>
-  </tr>
-</table>
-
-* **Adaptasi Tema Murni:** Tubuh maskot otomatis putih di *Dark Mode* dan hitam di *Light Mode* via token `--ink`.
-* **Sepatu Kartun & Smart Footing:** Kaki dilengkapi garis tepi tegas dan sol biru aksen; animasi langkah otomatis diam saat maskot berhenti/berbicara.
-* **Separasi Visual Spasial:**
-  * **Atas:** Balon kata dialog bersih tanpa emoji agar mudah dibaca.
-  * **Sisi Kiri:** Aura identitas ambien (`</>` / `{ }`) dan partikel melayang konstan.
-  * **Sisi Kanan:** Lencana reaksi emosional (`👋` melambai saat sapaan, `💦` memantul saat kaget, `💤` saat tidur).
-* **Interaksi Tatapan Halus:** Pupil melacak kursor secara real-time dengan interpolasi koordinat tanpa terbalik saat tubuh berbalik arah (`scaleX`).
-* **Anti-Deadlock Multi-Click:** Pengguna dapat mengeklik kedua maskot bergantian dan keduanya langsung bersuara tanpa antrean macet.
-</details>
-
-<br/>
-
-<details>
-<summary><h3>4. 💻 RahmanOS Developer CLI Drawer</h3></summary>
-<br/>
-
-Terminal konsol pengembang terintegrasi yang dapat dibuka melalui tombol footer atau menekan tombol <kbd>`</kbd>.
-
-<div align="center">
-  <img src="assets/readme/cli-drawer.png" width="100%" alt="RahmanOS Terminal CLI" style="border-radius: 8px; border: 1px solid #2A323B;" />
-</div>
-
-```
-~ $ help
-Perintah: whoami, projects, skills, theme [dark|light|toggle], contact, print, pet, clear, exit
-```
-
-- [x] **Kontrol Tema Instan:** `theme light` / `theme dark` mengganti tema website secara mulus.
-- [x] **Riwayat Perintah (History):** Tekan <kbd>↑</kbd> dan <kbd>↓</kbd> untuk menelusuri perintah sebelumnya.
-- [x] **Aksi Terintegrasi:** Mengetik `print` langsung memicu dialog cetak CV, mengetik `pet` langsung menyapa maskot.
-</details>
-
-<br/>
-
-<details>
-<summary><h3>5. 🗂️ Stacked Activity Deck Gallery & Case Study Modal</h3></summary>
-<br/>
-
-Galeri dokumentasi kegiatan berbentuk tumpukan kartu interaktif (*flashcard deck*) dan modal arsitektur interaktif.
-
-<table width="100%">
-  <tr>
-    <td width="50%" align="center">
-      <b>Tumpukan Galeri Bergeser</b><br/><br/>
-      <img src="assets/readme/gallery-stack.png" width="100%" alt="Stacked Activity Gallery" style="border-radius: 8px;" />
-    </td>
-    <td width="50%" align="center">
-      <b>Modal Arsitektur & Denyut Node</b><br/><br/>
-      <img src="assets/readme/case-study-modal.png" width="100%" alt="Case Study Modal Architecture" style="border-radius: 8px;" />
-    </td>
-  </tr>
-</table>
-
-* **Swipe Gesture & Keyboard:** Geser kartu ke kanan/kiri via pointer drag atau tombol panah keyboard.
-* **Backlog Queue Limiter:** Membatasi tumpukan antrean aksi agar transisi kartu tidak melompat liar saat tombol ditekan berulang kali.
-* **Diagram Denyut SVG:** Node aktif di dalam studi kasus proyek berdenyut halus (`node-pulse`) mempertegas arsitektur data.
-</details>
-
----
-
-<span id="-projects"></span>
-## 🚀 Featured Projects
-
-<table width="100%">
-  <!-- Project 1: Zadify -->
-  <tr>
-    <td colspan="2" valign="top">
-      <div align="center">
-        <h3>🕋 Zadify — The Islamic Super-App Workspace</h3>
-        <p>Comprehensive Quranic workspace featuring real-time Web Audio Murottal, Gemini AI Mentor, and 3D Qibla Compass.</p>
-        <p>
-          <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js" />
-          <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-          <img src="https://img.shields.io/badge/Web_Audio_API-E34F26?style=flat-square&logo=html5&logoColor=white" alt="Web Audio" />
-          <img src="https://img.shields.io/badge/Gemini_AI-8E75C2?style=flat-square&logo=google&logoColor=white" alt="Gemini AI" />
-        </p>
-        <a href="https://zadify.vercel.app" target="_blank">
-          <img src="https://img.shields.io/badge/Live_Demo-00FFFF?style=for-the-badge&logo=vercel&logoColor=black" alt="Live Demo"/>
-        </a>
-        &nbsp;
-        <a href="https://github.com/RahmannCH/Zadify" target="_blank">
-          <img src="https://img.shields.io/badge/Source_Code-1A1A1A?style=for-the-badge&logo=github&logoColor=white" alt="Source Code"/>
-        </a>
-      </div>
-      <br/>
-    </td>
-  </tr>
-
-  <!-- Project 2 & 3: CodeChrome & Game-Farm -->
-  <tr>
-    <td width="50%" valign="top">
-      <div align="center">
-        <h3>⌨️ CodeChrome</h3>
-        <p>Keyboard-first browser dashboard with synthesized mechanical switch sound effects & live AI streaming.</p>
-        <p>
-          <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-          <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-          <img src="https://img.shields.io/badge/Web_Audio-E34F26?style=flat-square" alt="Audio" />
-        </p>
-        <a href="https://github.com/RahmannCH/CodeChrome" target="_blank">
-          <img src="https://img.shields.io/badge/Repository-1A1A1A?style=flat-square&logo=github&logoColor=white" alt="Repo"/>
-        </a>
-      </div>
-    </td>
-    <td width="50%" valign="top">
-      <div align="center">
-        <h3>🚜 Game-Farm-2.0</h3>
-        <p>2D agricultural simulator built entirely on native HTML5 Canvas 2D without external game engines.</p>
-        <p>
-          <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JS" />
-          <img src="https://img.shields.io/badge/HTML5_Canvas-E34F26?style=flat-square&logo=html5&logoColor=white" alt="Canvas" />
-          <img src="https://img.shields.io/badge/Game_Loop-43853D?style=flat-square" alt="Engine" />
-        </p>
-        <a href="https://game-farm-2-0.vercel.app" target="_blank">
-          <img src="https://img.shields.io/badge/Live_Demo-00FFFF?style=flat-square&logo=vercel&logoColor=black" alt="Live Demo"/>
-        </a>
-        &nbsp;
-        <a href="https://github.com/RahmannCH/Game-Farm-2.0" target="_blank">
-          <img src="https://img.shields.io/badge/Repository-1A1A1A?style=flat-square&logo=github&logoColor=white" alt="Repo"/>
-        </a>
-      </div>
-    </td>
-  </tr>
-
-  <!-- Project 4: VirtualPet DFA -->
-  <tr>
-    <td colspan="2" valign="top">
-      <div align="center">
-        <h3>🦈 VirtualPet TeKom (5-Tuple DFA Automata)</h3>
-        <p>Interactive college simulation system mathematically modeled with a Deterministic Finite Automaton $(Q, \Sigma, \delta, q_0, F)$.</p>
-        <p>
-          <img src="https://img.shields.io/badge/Formal_Automata-FFD700?style=flat-square&logo=matrix&logoColor=black" alt="DFA" />
-          <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JS" />
-          <img src="https://img.shields.io/badge/HTML5_%26_CSS3-3178C6?style=flat-square" alt="CSS" />
-        </p>
-        <a href="https://virtual-pet-tekom.vercel.app" target="_blank">
-          <img src="https://img.shields.io/badge/Live_Demo-00FFFF?style=flat-square&logo=vercel&logoColor=black" alt="Live Demo"/>
-        </a>
-        &nbsp;
-        <a href="https://github.com/RahmannCH/VirtualPet_TeKom" target="_blank">
-          <img src="https://img.shields.io/badge/Repository-1A1A1A?style=flat-square&logo=github&logoColor=white" alt="Repo"/>
-        </a>
-      </div>
-    </td>
-  </tr>
-</table>
-
----
-
-<span id="-architecture"></span>
-## 🛠️ Arsitektur Teknis
-
-```
+```text
 porto3.0/
-├── index.html            # Markup semantik & kepatuhan aksesibilitas WCAG 2.2 AA
-├── css/
-│   ├── style.css         # Desain sistem token editorial, tipografi fluid clamp, & CLI drawer
-│   ├── portfolio.css     # Komponen: Lanyard 3D, Maskot Organik, Galeri Tumpuk, Stiker Fisika
-│   ├── scrollcraft.css   # ScrollCraft progress bar & engine style
-│   └── print.css         # Lembar gaya cetak resmi dokumen CV (media="print")
-├── js/
-│   ├── main.js           # Engine fisika stiker, state machine maskot, CLI, & interaksi
-│   └── scrollcraft.js    # Engine scroll interaktif
-├── assets/               # Pratinjau proyek asli & pin hiu enamel SVG
-│   └── readme/           # Tangkapan layar resolusi tinggi dokumentasi interaktif
-└── scripts/
-    ├── serve.mjs         # Server pengembangan lokal statis
-    └── smoke.spec.js     # 70 pengujian otomatis Playwright menyeluruh
+├── index.html            # Halaman portfolio utama
+├── 404.html              # Halaman tidak ditemukan
+├── assets/               # Pratinjau proyek, foto, logo, font
+│   └── readme/           # Delapan tangkapan layar dokumentasi README
+├── css/                  # Token desain, komponen, scrollcraft, cetak
+├── js/                   # Engine interaksi dan SnapDOM
+├── scripts/
+│   ├── serve.mjs         # Server pengembangan lokal statis
+│   ├── smoke.spec.js     # Uji end-to-end Playwright
+│   └── test-3d-card.spec.js
+├── package.json          # Script dan dependensi
+├── playwright.config.mjs # Konfigurasi Playwright
+└── README.md
 ```
 
----
-
-<span id="-testing"></span>
-## 🧪 Instalasi & Pengujian
+## Menjalankan Lokal
 
 ### Prasyarat
-* [Node.js](https://nodejs.org/) v18 atau yang lebih baru.
+
+- Node.js dan npm.
+
+### Instalasi
 
 ```bash
-# 1. Kloning Repositori
 git clone https://github.com/RahmannCH/porto3.0.git
 cd porto3.0
-
-# 2. Pasang dependensi & jalankan server lokal
 npm install
 npm run dev
-# Buka peramban pada http://127.0.0.1:48123
+```
 
-# 3. Eksekusi 70 pengujian otomatis Playwright menyeluruh
+Server lokal berjalan lewat `scripts/serve.mjs`. Buka alamat yang ditampilkan terminal di browser.
+
+### Test
+
+```bash
 npm run test:e2e
 ```
 
----
+Perintah itu menjalankan Playwright. Jumlah dan hasil test terbaru tidak diklaim di README ini karena belum dijalankan ulang pada audit terakhir, lihat bagian status.
 
-<div align="center">
+Tidak membutuhkan environment variable.
 
-Dirancang dan dibangun dengan rasa ingin tahu oleh **[Muhammad Nur Rahman](https://github.com/RahmannCH)**  
-© 2026 Hak Cipta Dilindungi.
+## Status dan Batasan
 
-</div>
+- Demo publik berjalan di Vercel pada domain porto-rawman.vercel.app. Tautan GitHub Pages pada README lama tidak dipakai lagi sebagai pintu demo utama.
+- File `scripts/smoke.spec.js` memuat 66 deklarasi `test(` pada audit 26 Desember 2026. Angka 70 dari 70 lulus pada README lama tidak dipertahankan karena belum ada hasil jalan terbaru yang membuktikannya.
+- Klaim kepatuhan WCAG 2.2 AA pada README lama tidak dipertahankan. Aksesibilitas perlu diaudit ulang dengan alat dan pembaca layar sebelum diklaim.
+- Interaksi suara, unduhan CV, dan sebagian gestur belum teruji ulang pada perangkat nyata dalam audit ini.
+- Foto dan aset personal pada situs adalah bagian dari portfolio pemiliknya. Jangan memakai ulang aset tersebut di luar konteks repo ini tanpa izin.
+
+## Lisensi
+
+Kode PortoRawman dirilis dengan [Lisensi MIT](LICENSE). Foto, logo institusi, dan aset personal pihak lain tidak tercakup lisensi tersebut.
+
+## Penutup
+
+Dibuat oleh [Rahman CH](https://github.com/RahmannCH).
